@@ -32,7 +32,7 @@ App Android nativa para manter contacto com as pessoas que lhe importam, pessoai
 
 A pasta `docs/` tem uma versão web (PWA) da app para iPhone, publicada com o GitHub Pages. Não precisa da App Store, de um Mac nem de conta de programador da Apple. Os dados ficam só no telemóvel (IndexedDB), a app não tem servidor e abre sem internet.
 
-**Publicar (uma vez)**: em **Settings → Pages**, escolher **Deploy from a branch**, ramo `main`, pasta `/docs`. O endereço fica https://jokasman.github.io/friends_app/
+**Publicar (uma vez)**: em **Settings → Pages**, escolher **Deploy from a branch**, o ramo principal do repositório e a pasta `/docs`. O endereço fica https://jokasman.github.io/friends_app/
 
 **Instalar no iPhone**: abrir o endereço no Safari, tocar em **Partilhar → Adicionar ao ecrã principal** e abrir pelo ícone.
 

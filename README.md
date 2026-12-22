@@ -28,6 +28,28 @@ App Android nativa para manter contacto com as pessoas que lhe importam, pessoai
 - **Cópia de segurança**: a cópia automática do Android guarda os dados no Google Drive da conta Google do telemóvel e repõe-nos ao reinstalar ou num telemóvel novo, sem login na app. Há também exportação e restauro manual em JSON, com as fotos incluídas; o Google Drive pode ser escolhido como destino.
 - Visual quente (coral, creme e amarelo) com a letra Nunito, e tema claro, escuro ou automático.
 
+## Versão para iPhone
+
+A pasta `docs/` tem uma versão web (PWA) da app para iPhone, publicada com o GitHub Pages. Não precisa da App Store, de um Mac nem de conta de programador da Apple. Os dados ficam só no telemóvel (IndexedDB), a app não tem servidor e abre sem internet.
+
+**Publicar (uma vez)**: em **Settings → Pages**, escolher **Deploy from a branch**, ramo `main`, pasta `/docs`. O endereço fica https://jokasman.github.io/friends_app/
+
+**Instalar no iPhone**: abrir o endereço no Safari, tocar em **Partilhar → Adicionar ao ecrã principal** e abrir pelo ícone.
+
+Diferenças face ao Android, por limites do iPhone:
+
+| Android | iPhone |
+|---|---|
+| Notificações que insistem até serem feitas | Avisos no Calendário do iPhone: a app gera um ficheiro `.ics` com os aniversários, os lembretes criados à mão e um aviso regular para abrir o Círculo. Avisam uma vez e não têm "Adiar" nem "Já falei". |
+| "Manter contacto" avisa por pessoa | Vê-se ao abrir a app (Hoje e Lembretes); o aviso regular do Calendário lembra de a abrir |
+| Importar diretamente dos contactos | Importar um ficheiro `.vcf` exportado pela app Contactos |
+| Cópia automática no Google Drive | Exportação manual (por exemplo, para o iCloud Drive) |
+| Deteção de contactos recebidos e widget | Não existem |
+
+As cópias de segurança têm o mesmo formato nas duas versões, por isso passam de uma para a outra.
+
+Ao mudar ficheiros de `docs/`, subir `CACHE` em `docs/sw.js` e `VERSAO` em `docs/app.js`. A lógica sem interface está em `docs/nucleo.js` (porte de `core/`, `Insights` e `Engine`): uma regra que mude no Android deve mudar também aí.
+
 ## Ecrãs
 
 Hoje · Pessoas · Lembretes · Modelos (navegação inferior), Ficha da pessoa, Mensagem de aniversário, Resumo mensal e Definições (cópia de segurança, horários das notificações, metas, grupos, importação, tema).
@@ -43,6 +65,8 @@ src/pt/relacoes/notify/  motor dos lembretes, alarmes e notificações
 src/pt/relacoes/ui/      ecrãs e widget
 test/                    testes da lógica (JVM)
 tools/zipalign.py        alinhamento do APK
+docs/                    versão para iPhone (PWA, GitHub Pages)
+test/web/                testes da lógica da versão para iPhone (Node)
 build.sh                 compilação sem Gradle
 ```
 
@@ -83,6 +107,7 @@ UNSIGNED=1 ./build.sh               # ou um APK de preview sem assinatura
 mkdir -p build/test
 javac -encoding UTF-8 -d build/test src/pt/relacoes/core/*.java test/*.java
 java -cp build/test CoreTest
+node --test test/web/*.test.js      # versão para iPhone
 ```
 
 ## Fora do âmbito da v1

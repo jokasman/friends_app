@@ -1,0 +1,19 @@
+name: Testes da versão para iPhone
+
+on:
+  push:
+    paths: ['docs/**', 'test/web/**', 'src/pt/relacoes/core/**', 'src/pt/relacoes/data/Db.java', '.github/workflows/web.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check docs/app.js
+      - run: node --test test/web/*.test.js
